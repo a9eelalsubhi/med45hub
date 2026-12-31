@@ -1,0 +1,64 @@
+@font-face { font-family: 'Thmanyah Sans'; src: url('./fonts/sans-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Thmanyah Sans'; src: url('./fonts/sans-500.woff2') format('woff2'); font-weight: 500 600; font-display: swap; }
+@font-face { font-family: 'Thmanyah Sans'; src: url('./fonts/sans-700.woff2') format('woff2'); font-weight: 700 900; font-display: swap; }
+@font-face { font-family: 'Thmanyah Serif'; src: url('./fonts/serif-700.woff2') format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: 'Thmanyah Serif Text'; src: url('./fonts/text-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Thmanyah Serif Text'; src: url('./fonts/text-700.woff2') format('woff2'); font-weight: 500 900; font-display: swap; }
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root, [data-theme='dark'] {
+    --bg: 7 10 22; --card: 13 18 34; --field: 6 9 18; --fg: 248 250 252; --muted: 148 158 178; --line: 36 44 64;
+    --primary: 58 198 189; --onprimary: 7 20 28; --brand: 238 64 66; color-scheme: dark;
+  }
+  [data-theme='light'] {
+    --bg: 246 248 251; --card: 255 255 255; --field: 241 244 248; --fg: 17 24 39; --muted: 88 99 120; --line: 214 220 230;
+    --primary: 15 132 130; --onprimary: 255 255 255; --brand: 205 45 52; color-scheme: light;
+  }
+  * { border-color: rgb(var(--line)); }
+  [hidden] { display: none !important; }
+  html { scrollbar-gutter: stable; }
+  body { @apply bg-bg text-fg font-sans antialiased; min-height: 100vh; }
+  body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse 30% 60% at 0% 22%, rgb(120 30 50 / .22), transparent 100%), radial-gradient(ellipse 36% 55% at 100% 100%, rgb(30 45 110 / .34), transparent 100%); }
+  [data-theme='light'] body::before { opacity: .22; }
+  button { font: inherit; }
+  textarea, input, select { font-family: inherit; }
+  :focus-visible { outline: 2px solid rgb(var(--primary)); outline-offset: 2px; }
+  ::selection { background: rgb(var(--brand) / .5); color: #fff; }
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-line/60 bg-card/60; }
+  .btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition disabled:pointer-events-none disabled:opacity-50; }
+  .btn-p { @apply btn bg-primary px-4 py-2 text-onprimary hover:brightness-110; }
+  .btn-o { @apply btn border border-line/80 bg-bg/40 px-4 py-2 hover:border-primary/50 hover:bg-primary/10; }
+  .btn-s { @apply btn h-8 gap-3 rounded-[10px] border border-line/80 bg-bg/40 px-3 text-xs hover:border-primary/50 hover:bg-primary/10; }
+  .btn-d { @apply btn border border-red-500/30 px-4 py-2 text-red-500 hover:bg-red-500/10; }
+  .field { @apply w-full rounded-xl border border-line/80 bg-field/70 px-4 py-2.5 text-[15px] outline-none transition placeholder:text-muted focus:border-primary/70; }
+  .h1 { @apply font-serif text-[40px] leading-[1.1] sm:text-5xl sm:leading-none font-bold tracking-tight text-brand; }
+  .eyebrow { @apply flex items-center gap-2 text-sm font-bold uppercase tracking-[.2em] text-primary; }
+  .bar { @apply h-2 overflow-hidden rounded-full bg-line/60; }
+  .bar > i { @apply block h-full rounded-full bg-primary transition-[width] duration-700; }
+  .topline::before { content: ''; position: absolute; inset: -1px 0 auto; height: 2px; background: linear-gradient(90deg, transparent, #34d399, transparent); }
+}
+.rise { animation: rise .5s cubic-bezier(.2, .7, .2, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+.nav-mark { background: url('/logo.png') 0 50% / 236px auto repeat-x; opacity: .013; filter: grayscale(1); }
+[data-theme='light'] .logo { filter: brightness(.42) saturate(1.7); }
+.sky { transition: background 1s; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+/* The accent text colours are tuned for the dark theme; these keep them readable on white. */
+[data-theme='light'] :is(.text-emerald-300, .text-emerald-400) { color: #047857; }
+[data-theme='light'] :is(.text-emerald-100, .text-emerald-200):not(.sky *) { color: #065f46; }
+[data-theme='light'] :is(.text-amber-200, .text-amber-300, .text-amber-400, .text-yellow-300, .text-yellow-400):not(.sky *) { color: #a15c00; }
+[data-theme='light'] :is(.text-orange-300, .text-orange-400) { color: #c2410c; }
+[data-theme='light'] :is(.text-violet-300, .text-violet-400, .text-purple-300, .text-purple-400) { color: #6d28d9; }
+[data-theme='light'] :is(.text-indigo-300, .text-indigo-400) { color: #4338ca; }
+[data-theme='light'] :is(.text-cyan-200, .text-cyan-300, .text-cyan-400, .text-sky-300, .text-sky-400) { color: #0369a1; }
+[data-theme='light'] :is(.text-pink-300, .text-pink-400, .text-fuchsia-300, .text-fuchsia-400) { color: #a21caf; }
+[data-theme='light'] :is(.text-lime-200, .text-lime-300, .text-lime-400) { color: #4d7c0f; }
+[data-theme='light'] :is(.text-red-300, .text-red-400, .text-red-500) { color: #b91c1c; }

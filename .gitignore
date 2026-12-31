@@ -1,0 +1,4 @@
+node_modules
+dist
+# The Thmanyah licence forbids sharing the font files themselves.
+src/fonts/*.woff2
